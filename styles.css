@@ -1,0 +1,178 @@
+/* Restablecer estilos base para móviles */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #2b2e4a;
+    margin: 10px 0 5px 0;
+    font-size: 22px;
+    text-align: center;
+}
+
+p {
+    color: #666;
+    margin: 0 0 20px 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Tarjeta contenedora principal */
+.main-container {
+    background: white;
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.file-input-wrapper {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.file-input-wrapper input {
+    width: 100%;
+    font-size: 14px;
+}
+
+/* Lienzo */
+.canvas-container {
+    position: relative;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    overflow: hidden;
+    width: 100%;
+    touch-action: none;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* --- SECCIÓN PANEL DE COLOR (Alineado e integrado de forma fluida) --- */
+.color-control-panel {
+    background-color: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 15px; /* Separación prudente bajo el canvas */
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* Muestra de color actual */
+.current-color-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.color-preview-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    border: 3px solid #2b2e4a;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.preview-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #718096;
+    text-transform: uppercase;
+}
+
+/* Cuadrícula de colores */
+.palette-grid-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+}
+
+.color-box {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    transition: transform 0.1s ease;
+}
+
+.color-box:active {
+    transform: scale(0.9);
+}
+
+.color-box.selected {
+    border-color: #2b2e4a;
+}
+
+/* Selector manual */
+.custom-picker-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+#colorPicker {
+    width: 26px;
+    height: 18px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    padding: 0;
+}
+
+/* Botón Reiniciar */
+.btn {
+    margin-top: 15px;
+    background-color: #2b2e4a;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #3f446e;
+}
